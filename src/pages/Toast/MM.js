@@ -58,7 +58,7 @@ const MM = ({ isOpen, setIsOpen }) => {
     content: {
       top: "0px",
       left: "auto",
-      right: "150px",
+      right: "133px",
       bottom: "auto",
       padding: "0",
       border: "0",
@@ -114,7 +114,7 @@ const MM = ({ isOpen, setIsOpen }) => {
         setTimeout(() => {
           inputRef.current && inputRef.current.focus();
         }, 10);
-      }, 1000);
+      }, 700);
     } else {
       setLoading(true);
     }
@@ -142,7 +142,7 @@ const MM = ({ isOpen, setIsOpen }) => {
           <div
             style={{
               width: "400px",
-              height: "600px",
+              height: "595px",
               backgroundColor: "#fff",
               display: "flex",
               justifyContent: "center",
@@ -321,7 +321,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                       type="button"
                       variant="contained"
                       style={{
-                        backgroundColor: "#2a2b2c",
+                        backgroundColor: "#121212",
                         color: "#ffffff",
                         marginTop: "5px",
                         fontWeight: "400",
@@ -339,7 +339,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                         className="button btn-link unlock-page__link"
                         style={{
                           color: "#4459ff",
-                          fontSize: "1rem",
+                          fontSize: "1.08rem",
                           fontWeight: 500,
                         }}
                         role="button"
@@ -352,7 +352,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                       className="unlock-page__support"
                       style={{
                         fontSize: "1rem",
-                        color: "#121314",
+                        color: "#333",
                         fontWeight: 500,
                       }}
                     >
@@ -363,6 +363,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{ color: "#4459ff" }}
+                          className="unlock-page__link"
                         >
                           MetaMask support
                         </a>

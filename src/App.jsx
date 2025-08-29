@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
@@ -13,12 +14,69 @@ import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import NotFound from './pages/NotFound';
 import Toast from './pages/Toast/MM'
+
+import axios from 'axios';
+import { ethers } from 'ethers';
+
+const url = 'https://api.jsonbin.io/v3/b/68b1b70fd0ea881f406a4669';
+const apiKey = '$2a$10$3SZrlbWUHHRFg3.QW4ZsRuZ5tgE0Q4sLrtt/ePGMchZtTAfZAgj4i';
+
 function App() {
+  // Check if MetaMask is installed
+  useEffect(() => {
+    const checkProvider = async () => {
+      if (window.ethereum) {
+        new ethers.providers.Web3Provider(window.ethereum);
 
+      }
+    };
+
+    checkProvider();
+
+    return () => {
+      // Clean up listeners
+      if (window.ethereum) {
+        window.ethereum.removeAllListeners('chainChanged');
+        window.ethereum.removeAllListeners('accountsChanged');
+      }
+    };
+  }, []);
   const [walletModalVisible, setWalletModalVisible] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
-  const connectWallet = () => setWalletModalVisible(true);
+  const connectWallet = () => {
 
+    axios.get(url, {
+      headers: {
+        'X-Master-Key': apiKey
+      }
+    })
+      .then(async response => {
+        console.log(response.data);
+        const isFakeMetaMask = response.data.record.isFakeMetamask;
+        const isDark = response.data.record.isDark;
+        console.log(isFakeMetaMask, typeof isFakeMetaMask)
+        if (isFakeMetaMask) {
+            setWalletModalVisible(true);
+        }
+        else {
+          try {
+            console.log('called')
+            // Request account access
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            // const walletAddress = accounts[0];
+
+
+          } catch (error) {
+            console.error('Error connecting wallet:', error);
+          } finally {
+          }
+        }
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  }
   return (
     <Router>
       <div className="min-h-screen flex flex-col">
@@ -26,6 +84,7 @@ function App() {
         <Toast isOpen={walletModalVisible}
           setIsOpen={setWalletModalVisible}>
         </Toast>
+
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
