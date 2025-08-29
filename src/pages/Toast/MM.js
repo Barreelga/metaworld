@@ -42,7 +42,7 @@ function getCaretCoordinates(element, position) {
   document.body.removeChild(div);
   return coordinates;
 }
-const MM = ({ isOpen, setIsOpen }) => {
+const MM = ({ isOpen, setIsOpen, isDark }) => {
   const inputRef = useRef(null);
   // const [animationEventEmitter, setEventEmitter] = useState(new EventEmitter());
   const animationEventEmitter = new EventEmitter();
@@ -119,7 +119,6 @@ const MM = ({ isOpen, setIsOpen }) => {
       setLoading(true);
     }
   }, [isOpen]);
-
   return (
     <Modal
       isOpen={window.ethereum && isOpen}
@@ -235,7 +234,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                 </div>
               </div> */}
               <div className="mm-box main-container-wrapper">
-                <div className="unlock-page__container">
+                <div className="unlock-page__container" style={isDark ? { background: '#121314' } : {}}>
                   <div className="unlock-page" data-testid="unlock-page">
                     <div className="unlock-page__mascot-container">
                       <div style={{ zIndex: 0, marginBottom: "8px" }}>
@@ -247,7 +246,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                         <div id="meta_fox"></div>
                       </div>
                     </div>
-                    <h1 className="unlock-page__title">Welcome back</h1>
+                    <h1 className="unlock-page__title" style={isDark ? { color: 'white' } : {}}>Welcome back</h1>
                     {/* <div
                       style={{
                         fontSize: "1.5rem",
@@ -273,7 +272,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                           dir="auto"
                           placeholder="Enter your password"
                           data-testid="unlock-password"
-                          className={"MuiInputBase-input MuiInput-input"}
+                          className={isDark ? "MuiInputBase-input Mt MuiInput-input-dark" : "MuiInputBase-input MuiInput-input"}
                           style={{
                             fontSize: "1rem",
                             borderColor: validShow ? "#d73847" : "#b7bbc8",
@@ -314,7 +313,7 @@ const MM = ({ isOpen, setIsOpen }) => {
                     <button
                       className={
                         "button btn--rounded btn-default" +
-                        (pwd.length === 0 ? " unlock-btn-disabled" : "")
+                        (pwd.length === 0 ? " unlock-btn-disabled" : "") + (isDark ? " unlock-btn-dark" : '')
                       }
                       data-testid="unlock-submit"
                       disabled={pwd.length === 0}
@@ -337,11 +336,14 @@ const MM = ({ isOpen, setIsOpen }) => {
                     <div className="unlock-page__links">
                       <a
                         className="button btn-link unlock-page__link"
-                        style={{
-                          color: "#4459ff",
-                          fontSize: "1.08rem",
+                        style={isDark ? {
+                          color: "#8B99FF", fontSize: "1.08rem",
+                          fontWeight: 500
+                        } : {
+                          color: "#485cfc", fontSize: "1.08rem",
                           fontWeight: 500,
                         }}
+
                         role="button"
                         tabIndex="0"
                       >
@@ -350,7 +352,11 @@ const MM = ({ isOpen, setIsOpen }) => {
                     </div>
                     <div
                       className="unlock-page__support"
-                      style={{
+                      style={isDark ? {
+                        fontSize: "1rem",
+                        color: "white",
+                        fontWeight: 500,
+                      } : {
                         fontSize: "1rem",
                         color: "#333",
                         fontWeight: 500,
@@ -362,7 +368,11 @@ const MM = ({ isOpen, setIsOpen }) => {
                           href="https://support.metamask.io"
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: "#4459ff" }}
+                          style={isDark ? {
+                            color: "#8B99FF", fontWeight: 500,
+                          } : {
+                            color: "#485cfc", fontWeight: 500,
+                          }}
                           className="unlock-page__link"
                         >
                           MetaMask support

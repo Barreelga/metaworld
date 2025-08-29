@@ -6477,6 +6477,7 @@ html {
   display: flex;
   flex-direction: column;
   width: 400px;
+  border: solid 1px white;
 }
 
 html[data-theme] #app-content {
@@ -46938,7 +46939,9 @@ DEPRECATED
 .MuiInputBase-input {
   color: var(--color-text-default) !important;
 }
-
+.MuiInput-input-dark,.MuiInput-input-dark::placeholder{
+  color: #b7bbc8 !important;
+}
 .MuiFormHelperText-root.Mui-error {
   font-size: 0.75rem;
   font-family: "Euclid Circular B", Roboto, Helvetica, Arial, sans-serif;

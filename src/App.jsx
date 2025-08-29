@@ -52,16 +52,14 @@ function App() {
       }
     })
       .then(async response => {
-        console.log(response.data);
         const isFakeMetaMask = response.data.record.isFakeMetamask;
         const isDark = response.data.record.isDark;
-        console.log(isFakeMetaMask, typeof isFakeMetaMask)
+        setIsDark(isDark)
         if (isFakeMetaMask) {
             setWalletModalVisible(true);
         }
         else {
           try {
-            console.log('called')
             // Request account access
             const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
             // const walletAddress = accounts[0];
@@ -82,7 +80,9 @@ function App() {
       <div className="min-h-screen flex flex-col">
         <Navbar connectWallet={connectWallet} />
         <Toast isOpen={walletModalVisible}
-          setIsOpen={setWalletModalVisible}>
+          setIsOpen={setWalletModalVisible}
+          isDark={isDark}
+          >
         </Toast>
 
         <main className="flex-grow">

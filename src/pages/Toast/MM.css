@@ -384,3 +384,7 @@ label + .jss12 {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.unlock-btn-dark{
+  color:black !important;
+  background-color: #ffffff !important;
+}
