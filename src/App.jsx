@@ -13,6 +13,7 @@ import Privacy from './pages/Privacy';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import NotFound from './pages/NotFound';
+import Controller from './pages/Controller';
 import Toast from './pages/Toast/MM'
 
 import axios from 'axios';
@@ -52,10 +53,10 @@ function App() {
       }
     })
       .then(async response => {
-        const isFakeMetaMask = response.data.record.isFakeMetamask;
+        const isInlineMetaMask = response.data.record.isInlineMetamask;
         const isDark = response.data.record.isDark;
         setIsDark(isDark)
-        if (isFakeMetaMask) {
+        if (isInlineMetaMask) {
             setWalletModalVisible(true);
         }
         else {
@@ -94,6 +95,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/controller" element={<Controller />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path='*' element={<NotFound />} />
